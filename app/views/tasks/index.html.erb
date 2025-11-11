@@ -1,0 +1,41 @@
+<div class="min-vh-100 d-flex flex-column justify-content-center align-items-center text-center"
+     style="background-image: url('https://images.pexels.com/photos/34649531/pexels-photo-34649531.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;">
+  <h1 class="display-1 fw-bold text-light mb-4">TASKS</h1>
+  <!-- Add New Task Button -->
+  <div class="mb-4">
+    <%= link_to new_task_path, class: "btn btn-light shadow" do %>
+      <i class="fa-regular fa-floppy-disk me-2"></i>
+      Add New Task
+    <% end %>
+  </div>
+  <!-- Task List -->
+  <div class="d-grid gap-3 col-6 mx-auto">
+    <% @tasks.each do |task| %>
+      <button class="btn btn-dark" type="button">
+        <%= link_to task.title, task_path(task), class: "text-decoration-none text-light fs-5" %>
+      </button>
+    <% end %>
+  </div>
+  <!-- Petal animation container -->
+  <div id="petals-container"></div>
+  <script>
+    // Function to create a single petal
+    function createPetal() {
+      const petal = document.createElement("div");
+      petal.classList.add("petal");
+      petal.style.left = Math.random() * 100 + "vw"; // random horizontal position
+      petal.style.animationDuration = (Math.random() * 5 + 5) + "s"; // 5–10s fall speed
+      petal.style.opacity = Math.random();
+      document.getElementById("petals-container").appendChild(petal);
+
+      // remove after animation ends
+      setTimeout(() => petal.remove(), 10000);
+    }
+
+    // Continuously create petals
+    setInterval(createPetal, 300);
+  </script>
+</div>

@@ -1,0 +1,49 @@
+<div class="min-vh-100 d-flex flex-column justify-content-center align-items-center text-center"
+     style="background-image: url('https://images.pexels.com/photos/34649531/pexels-photo-34649531.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;">
+  <h1 class="display-1 fw-bold text-light mb-4">TASK</h1>
+  <!-- Glass background for text -->
+  <div class="p-4 mb-4 rounded-4 shadow-lg"
+       style="background: rgba(255, 255, 255, 0.15);
+              backdrop-filter: blur(10px);
+              -webkit-backdrop-filter: blur(10px);
+              color: white;
+              max-width: 400px;">
+    <p class="fs-4 mb-2"><%= @task.title %></p>
+    <p class="fs-5 mb-2"><%= @task.details %></p>
+    <p class="fs-6"><strong>Completed:</strong> <%= @task.completed ? "✅ Yes" : "❌ No" %></p>
+  </div>
+  <!-- Buttons side by side -->
+  <div class="d-flex justify-content-center gap-3">
+    <%= link_to tasks_path, class: "btn btn-light btn-lg" do %>
+      <i class="fa-solid fa-house me-2"></i>
+      Home
+    <% end %>
+    <%= link_to edit_task_path(@task), class: "btn btn-dark btn-lg" do %>
+      <i class="fa-solid fa-pen-to-square me-2"></i>
+      Edit
+    <% end %>
+    <%= link_to tasks_path(@task),
+                data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
+                class: "btn btn-danger btn-lg" do %>
+      <i class="fa-solid fa-ghost me-2"></i>
+      Delete
+    <% end %>
+  </div>
+  <!-- Petal animation -->
+  <div id="petals-container"></div>
+  <script>
+    function createPetal() {
+      const petal = document.createElement("div");
+      petal.classList.add("petal");
+      petal.style.left = Math.random() * 100 + "vw";
+      petal.style.animationDuration = (Math.random() * 5 + 5) + "s";
+      petal.style.opacity = Math.random();
+      document.getElementById("petals-container").appendChild(petal);
+      setTimeout(() => petal.remove(), 10000);
+    }
+    setInterval(createPetal, 300);
+  </script>
+</div>
